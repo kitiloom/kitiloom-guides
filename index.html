@@ -68,6 +68,11 @@ main{padding:6px 16px 120px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tile{border-radius:26px;padding:16px;min-height:150px;color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;cursor:pointer}
 .ico{width:52px;height:52px;border-radius:14px;object-fit:cover;display:block;flex:none;box-shadow:0 3px 10px rgba(120,50,80,.18);background:#fff}
+.cov{width:48px;height:64px;border-radius:12px;object-fit:cover;display:block;flex:none;background:var(--tint);box-shadow:0 3px 10px rgba(120,50,80,.16)}
+.shead{display:flex;gap:16px;align-items:flex-end;margin:6px 0 4px}
+.shead .cov{width:112px;height:149px;border-radius:18px}
+.shead .nm{font-family:var(--title);font-weight:700;font-size:20px;line-height:1.25;color:var(--ink)}
+.shead small{display:block;font-weight:700;color:var(--soft);margin-top:6px}
 .ico.sm{width:40px;height:40px;border-radius:11px;box-shadow:none}
 .tile .ico{margin-bottom:auto;position:relative}
 .tile .big{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.6);display:grid;place-items:center;font-family:var(--title);font-weight:700;font-size:24px;margin-bottom:auto;position:relative}
@@ -234,7 +239,9 @@ const epName=e=>/^серия/i.test(e.title)?e.title:`Серия ${e.num}. ${e.t
 const row=(t,sub,to,cls="",lead="")=>`<div class="row ${cls}" role="button" tabindex="0" data-go="${to}">${lead}<div class="t">${esc(t)}${sub?`<small>${esc(sub)}</small>`:""}</div>${I.chev}</div>`;
 let ICONS={};
 const gicon=(gid,name,cls="")=>ICONS[gid]?`<img class="ico ${cls}" src="data/icons/${gid}.jpg" alt="" loading="lazy">`:`<span class="${cls?'badge':'big'}">${esc(name[0])}</span>`;
-const initial=(gid,n)=>gicon(gid,n,"sm");
+let COVERS={};
+const cover=(gid,sid,cls="")=>COVERS[gid+"__"+sid]?`<img class="cov ${cls}" src="data/covers/${gid}__${sid}.webp" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'badge',textContent:'♡'}))">`:null;
+const initial=(gid,sid,n)=>cover(gid,sid)||gicon(gid,n,"sm");
 
 const home=()=>{
   let h=`<div class="brand"><div class="logo">${I.logo}</div><div><div class="w">kitiloom</div><div class="s">уютные гайды по визуальным новеллам</div></div></div>
@@ -246,14 +253,14 @@ const home=()=>{
 };
 function favPage(){
   const favs=S.fav.map(k=>find(k.split("/"))).filter(x=>x.s);
-  return '<div class="pagehead">Избранное</div>'+(favs.length?'<div class="list">'+favs.map(x=>row(x.s.name,x.g.name,`${x.g.id}/${x.s.id}`,"",initial(x.g.id,x.s.name))).join("")+'</div>':'<div class="empty">'+I.yarn+'Здесь будут истории, которые вы отметите сердечком.</div>');
+  return '<div class="pagehead">Избранное</div>'+(favs.length?'<div class="list">'+favs.map(x=>row(x.s.name,x.g.name,`${x.g.id}/${x.s.id}`,"",initial(x.g.id,x.s.id,x.s.name))).join("")+'</div>':'<div class="empty">'+I.yarn+'Здесь будут истории, которые вы отметите сердечком.</div>');
 }
 function histPage(){
   const items=S.hist.map(h=>({h,...find(h.k.split("/"))})).filter(x=>x.s);
-  return '<div class="pagehead">История</div>'+(items.length?'<div class="list">'+items.map(x=>{ const p=x.h.k.split("/"); const e=STORY[x.g.id+"__"+x.s.id]?.seasons.find(z=>z.n==p[2])?.episodes.find(z=>z.n==p[3]); return row(e?epName(e):("Серия "+p[3]),`Сезон ${p[2]} · ${x.s.name}`,x.h.k,"",initial(x.g.id,x.s.name)); }).join("")+'</div>':'<div class="empty">'+I.yarn+'Пока ничего не прочитано.</div>');
+  return '<div class="pagehead">История</div>'+(items.length?'<div class="list">'+items.map(x=>{ const p=x.h.k.split("/"); const e=STORY[x.g.id+"__"+x.s.id]?.seasons.find(z=>z.n==p[2])?.episodes.find(z=>z.n==p[3]); return row(e?epName(e):("Серия "+p[3]),`Сезон ${p[2]} · ${x.s.name}`,x.h.k,"",initial(x.g.id,x.s.id,x.s.name)); }).join("")+'</div>':'<div class="empty">'+I.yarn+'Пока ничего не прочитано.</div>');
 }
-const storiesView=g=>'<div class="list" style="margin-top:6px">'+g.stories.map(s=>row(s.name,plural(s.seasons.length,"сезон","сезона","сезонов"),`${g.id}/${s.id}`,"",initial(g.id,s.name))).join("")+'</div>';
-const seasonsView=(g,s)=>'<div class="label" style="margin-top:12px">Выберите сезон</div><div class="chips">'+s.seasons.map(x=>`<span class="chip" role="button" tabindex="0" data-go="${g.id}/${s.id}/${x.n}">Сезон ${x.n}<small>${plural(x.count,"серия","серии","серий")}</small></span>`).join("")+'</div>';
+const storiesView=g=>'<div class="list" style="margin-top:6px">'+g.stories.map(s=>row(s.name,plural(s.seasons.length,"сезон","сезона","сезонов"),`${g.id}/${s.id}`,"",initial(g.id,s.id,s.name))).join("")+'</div>';
+const seasonsView=(g,s)=>(cover(g.id,s.id)?`<div class="shead">${cover(g.id,s.id)}<div><div class="nm">${esc(s.name)}</div><small>${esc(g.name)}</small></div></div>`:'')+'<div class="label" style="margin-top:18px">Выберите сезон</div><div class="chips">'+s.seasons.map(x=>`<span class="chip" role="button" tabindex="0" data-go="${g.id}/${s.id}/${x.n}">Сезон ${x.n}<small>${plural(x.count,"серия","серии","серий")}</small></span>`).join("")+'</div>';
 function episodesView(g,s,se,eps){
   return '<div class="list" style="margin-top:6px">'+eps.map(e=>{
     const k=[g.id,s.id,se.n,e.n].join("/"), done=S.done[k];
@@ -271,7 +278,7 @@ function bind(){
   app.querySelectorAll("[data-go]").forEach(open);
   const q=$("q"); if(q) q.oninput=()=>{
     const t=q.value.trim().toLowerCase(), out=[];
-    if(t) DATA.forEach(g=>g.stories.forEach(s=>{ if(s.name.toLowerCase().includes(t)||g.name.toLowerCase().includes(t)) out.push(row(s.name,g.name,g.id+"/"+s.id,"",initial(g.id,s.name))); }));
+    if(t) DATA.forEach(g=>g.stories.forEach(s=>{ if(s.name.toLowerCase().includes(t)||g.name.toLowerCase().includes(t)) out.push(row(s.name,g.name,g.id+"/"+s.id,"",initial(g.id,s.id,s.name))); }));
     $("main-home").hidden=!!t;
     $("res").innerHTML = t ? (out.length?'<div class="label">Нашлось</div><div class="list">'+out.slice(0,50).join("")+'</div>':'<div class="empty">'+I.yarn+'Ничего не нашлось. Попробуйте другое слово.</div>') : "";
     $("res").querySelectorAll("[data-go]").forEach(open);
@@ -293,7 +300,7 @@ addEventListener("scroll",()=>{
 },{passive:true});
 
 /* старт */
-fetch("data/icons.json").then(r=>r.json()).catch(()=>({})).then(ic=>{ICONS=ic; return fetch("data/index.json")}).then(r=>r.json()).then(async d=>{
+fetch("data/icons.json").then(r=>r.json()).catch(()=>({})).then(ic=>{ICONS=ic; return fetch("data/covers.json").then(r=>r.json()).catch(()=>({}))}).then(cv=>{COVERS=cv; return fetch("data/index.json")}).then(r=>r.json()).then(async d=>{
   DATA=d;
   if(!location.hash && S.last){ try{ await loadStory(S.last[0],S.last[1]); if(find(S.last).ep) location.hash="/"+S.last.join("/"); }catch(e){} }
   render();
