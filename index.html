@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF7F9">
+<title>kitiloom · гайды</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#FFF7F9; --card:#FFFFFF; --ink:#3A1E2C; --soft:#7A5C6B; --line:#F8DDE5;
+  --pink:#F2A3BD; --pink2:#F6B8CC; --deep:#A8426A; --tint:#FFE9EF; --tint2:#FFF2F6; --peach:#FFD3C4;
+  --fs:16px; --title:'Comfortaa','Nunito',sans-serif;
+  --shadow:0 6px 20px rgba(214,120,150,.16);
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0 auto;max-width:520px;background:var(--bg);color:var(--soft);font:16px/1.55 'Nunito',-apple-system,Segoe UI,Roboto,sans-serif}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--pink2);outline-offset:2px;border-radius:12px}
+h1,h2,.ttl{font-family:var(--title);color:var(--ink);margin:0;font-weight:700}
+
+.bar{height:3px;background:linear-gradient(90deg,var(--peach),var(--pink));width:0;position:fixed;top:0;left:0;z-index:30;border-radius:0 3px 3px 0}
+
+/* ---------- шапка внутренних страниц ---------- */
+header{position:sticky;top:0;z-index:10;background:rgba(255,247,249,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 12px;display:flex;align-items:center;gap:8px}
+.ht{flex:1;min-width:0}
+.ht h1{font-size:17px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht .crumbs{font-size:12.5px;font-weight:700;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{background:var(--card);color:var(--deep);border-radius:16px;min-width:44px;height:44px;display:grid;place-items:center;flex:none;box-shadow:0 2px 8px rgba(214,120,150,.14);font-family:var(--title);font-weight:700;font-size:16px}
+.ib:active{transform:scale(.93)}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.ib.on{background:var(--pink);color:var(--ink)}.ib.on svg{fill:var(--ink)}
+
+main{padding:6px 16px 120px}
+
+/* ---------- верх главной ---------- */
+.brand{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top)) 2px 14px}
+.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#F9C4D5,#EE98B6);display:grid;place-items:center;flex:none;box-shadow:var(--shadow)}
+.logo svg{width:30px;height:30px}
+.brand .w{font-family:var(--title);font-weight:700;font-size:30px;line-height:1;color:var(--deep);letter-spacing:-.5px}
+.brand .s{font-size:13.5px;font-weight:700;color:var(--soft);margin-top:3px}
+
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:20px;padding:0 16px;height:52px;box-shadow:var(--shadow)}
+.search svg{width:20px;height:20px;stroke:var(--deep);fill:none;stroke-width:2.4;stroke-linecap:round;flex:none}
+.search input{flex:1;border:0;background:none;font:700 16px 'Nunito',sans-serif;color:var(--ink);outline:0;min-width:0}
+.search input::placeholder{color:#A38794;font-weight:600}
+
+.label{font-family:var(--title);font-weight:700;font-size:18px;color:var(--ink);margin:26px 2px 12px;display:flex;align-items:baseline;justify-content:space-between}
+.label small{font:700 13px 'Nunito';color:var(--soft)}
+
+/* карточка «продолжить» */
+.resume{margin-top:18px;border-radius:28px;padding:20px;background:linear-gradient(135deg,#FBCDDB,#F2A3BD);color:var(--ink);cursor:pointer;position:relative;overflow:hidden;box-shadow:0 12px 26px rgba(238,152,182,.38)}
+.resume::after{content:"";position:absolute;right:-30px;top:-30px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.35)}
+.resume .k{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.92}
+.resume b{font-family:var(--title);font-size:21px;line-height:1.25;display:block;margin:6px 0 2px;max-width:85%}
+.resume small{display:block;font-weight:700;font-size:14px;opacity:.95;max-width:85%}
+.resume .pg{height:6px;border-radius:3px;background:rgba(255,255,255,.6);margin-top:16px;overflow:hidden}
+.resume .pg i{display:block;height:100%;background:var(--deep);border-radius:3px}
+.resume .go{position:absolute;right:18px;bottom:30px;width:44px;height:44px;border-radius:22px;background:#fff;display:grid;place-items:center;z-index:1}
+.resume .go svg{width:18px;height:18px;fill:var(--deep);margin-left:2px}
+.resume:active,.tile:active,.row:active{transform:scale(.98)}
+
+/* плитки игр */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border-radius:26px;padding:16px;min-height:150px;color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;cursor:pointer}
+.ico{width:52px;height:52px;border-radius:14px;object-fit:cover;display:block;flex:none;box-shadow:0 3px 10px rgba(120,50,80,.18);background:#fff}
+.ico.sm{width:40px;height:40px;border-radius:11px;box-shadow:none}
+.tile .ico{margin-bottom:auto;position:relative}
+.tile .big{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.6);display:grid;place-items:center;font-family:var(--title);font-weight:700;font-size:24px;margin-bottom:auto;position:relative}
+.tile b{font-family:var(--title);font-weight:700;font-size:15.5px;line-height:1.25;position:relative}
+.tile small{font-weight:800;font-size:12.5px;opacity:.92;margin-top:4px;position:relative}
+.g0{background:linear-gradient(140deg,#FBD3DF,#F3A9C1)}
+.g1{background:linear-gradient(140deg,#FFDCCF,#FAB5A5)}
+.g2{background:linear-gradient(140deg,#F0D3EE,#DDAADB)}
+.g3{background:linear-gradient(140deg,#FCD5E4,#F1A8C6)}
+.g4{background:linear-gradient(140deg,#F8DCE2,#E7B0BF)}
+
+/* списки */
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border-radius:22px;padding:12px 14px;min-height:60px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 2px 10px rgba(214,120,150,.10)}
+.row .t{flex:1;min-width:0;font-weight:800;color:var(--ink);line-height:1.3}
+.row .t small{display:block;color:var(--soft);font-weight:600;font-size:13px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .go{width:20px;height:20px;stroke:var(--pink);fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.badge{width:40px;height:40px;border-radius:14px;background:var(--tint);color:var(--deep);font-family:var(--title);font-weight:700;font-size:16px;display:grid;place-items:center;flex:none}
+.row.done{background:var(--tint2)}
+.row.done .badge{background:var(--pink);color:var(--ink)}
+.badge svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{min-height:52px;padding:0 22px;border-radius:26px;background:var(--card);box-shadow:var(--shadow);font-family:var(--title);font-weight:700;font-size:16px;color:var(--deep);display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.chip small{font:700 13px 'Nunito';color:var(--soft)}
+.chip:active{background:var(--tint)}
+
+.pagehead{font-family:var(--title);font-weight:700;font-size:28px;color:var(--ink);padding:calc(20px + env(safe-area-inset-top)) 2px 12px}
+.empty{text-align:center;padding:48px 16px;font-weight:700}
+.empty svg{width:60px;height:60px;display:block;margin:0 auto 12px;stroke:var(--pink);fill:none;stroke-width:2.6;stroke-linecap:round}
+
+/* ---------- текст гайда ---------- */
+article{font-size:var(--fs);line-height:1.62;color:var(--soft)}
+article p{margin:9px 0}
+article strong{color:var(--ink)}
+article em{color:var(--soft)}
+article ul{padding-left:0;margin:8px 0;list-style:none}
+article ol{padding-left:22px}
+article li{margin:6px 0;padding-left:20px;position:relative}
+article li::before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--peach)}
+article ol li{padding-left:4px}article ol li::before{display:none}
+article mark{background:#FBD3DF;color:#6B1F42;border-radius:10px;padding:1px 9px;font-weight:800}
+article h3,article h4{font-family:var(--title);color:var(--ink);margin:18px 0 6px}
+article hr{border:0;height:3px;border-radius:2px;background:var(--line);margin:20px 0}
+article blockquote{margin:12px 0;padding:6px 16px;background:var(--tint2);border-radius:20px}
+article table{display:block;overflow-x:auto;border-collapse:separate;border-spacing:0;font-size:.9em}
+article td,article th{padding:5px 10px;border-bottom:1px solid var(--line)}
+article .ch{background:var(--card);border-radius:24px;padding:8px 18px;margin:14px 0;box-shadow:var(--shadow)}
+article .cond{background:var(--tint2);border:2px dashed #F6C6D5;border-radius:22px;padding:4px 16px;margin:14px 0}
+article .cond strong{color:var(--deep)}
+
+/* ---------- нижние панели ---------- */
+.tabs{position:fixed;left:50%;transform:translateX(-50%);width:min(496px,calc(100% - 24px));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;background:var(--card);border-radius:30px;padding:6px;box-shadow:0 10px 30px rgba(214,120,150,.24);z-index:15}
+.tab{flex:1;height:54px;border-radius:24px;background:none;color:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:12px}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{background:var(--tint);color:var(--deep)}
+
+.dock{position:fixed;left:50%;transform:translateX(-50%);width:min(496px,calc(100% - 24px));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;background:var(--card);border-radius:32px;padding:7px;box-shadow:0 10px 30px rgba(214,120,150,.26);z-index:15}
+.dock button{height:50px;border-radius:25px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--title);font-weight:700;font-size:15px}
+.dock svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+#prev{width:50px;background:var(--tint);color:var(--deep)}
+#next{flex:1;background:linear-gradient(135deg,#F9C4D5,#F2A3BD);color:var(--ink)}
+#pos{font:800 13px 'Nunito';color:var(--soft);white-space:nowrap;padding:0 4px}
+.dock button[disabled]{opacity:.35}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+
+<header id="hd" hidden>
+  <button class="ib" id="back" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="ht"><h1 id="title"></h1><div class="crumbs" id="crumbs"></div></div>
+  <button class="ib" id="fav" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button>
+  <button class="ib" id="aa" aria-label="Размер текста">Aa</button>
+</header>
+
+<main id="app"></main>
+
+<nav class="tabs" id="tabs" aria-label="Разделы">
+  <button class="tab" data-tab="" id="t-home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg>Главная</button>
+  <button class="tab" data-tab="fav" id="t-fav"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>Избранное</button>
+  <button class="tab" data-tab="hist" id="t-hist"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>История</button>
+</nav>
+<div class="dock" id="dock" hidden>
+  <button id="prev" aria-label="Предыдущая серия"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span id="pos"></span>
+  <button id="next">Дальше<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+/* ============ ДАННЫЕ ============ */
+let DATA=[]; const STORY={};
+const loadStory=async(g,s)=>{ const k=g+"__"+s; if(!STORY[k]) STORY[k]=await fetch("data/stories/"+k+".json").then(r=>r.json()); return STORY[k]; };
+
+/* ============ СОСТОЯНИЕ ============ */
+const tg = window.Telegram?.WebApp;
+tg?.ready(); tg?.expand();
+const ver=v=>tg?.isVersionAtLeast?.(v);
+if(ver('6.1')){ try{ tg.setHeaderColor('#FFF7F9'); tg.setBackgroundColor('#FFF7F9'); }catch(e){} }
+if(ver('7.10')){ try{ tg.setBottomBarColor('#FFF7F9'); }catch(e){} }
+const KEY="vn-state-v1";
+let S = Object.assign({fav:[],done:{},last:null,fs:16,scroll:{},hist:[]}, JSON.parse(localStorage.getItem(KEY)||"{}"));
+const cs = ver('6.9') ? tg.CloudStorage : null; // синхронизация между устройствами
+const save = () => { const j=JSON.stringify(S); localStorage.setItem(KEY,j); try{cs?.setItem("state",j)}catch(e){} };
+const applyFs=()=>document.documentElement.style.setProperty('--fs',S.fs+'px');
+cs?.getItem?.("state",(e,v)=>{ if(!e&&v){ try{ const r=JSON.parse(v); if(r&&r.last){ S=Object.assign(S,r); applyFs(); if(DATA.length) render(); } }catch(_){} } });
+applyFs();
+
+const $ = id => document.getElementById(id);
+const app=$("app"), esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ============ РОУТЕР (#/game/story/season/ep, #/fav, #/hist) ============ */
+let route = () => location.hash.slice(2).split("/").filter(Boolean);
+const go = p => { location.hash = "/"+p.join("/"); };
+window.addEventListener("hashchange", render);
+
+function find(r){
+  const g=DATA.find(x=>x.id===r[0]), s=g?.stories.find(x=>x.id===r[1]);
+  const se=s?.seasons.find(x=>x.n==r[2]);
+  const full=s&&STORY[r[0]+"__"+r[1]];
+  const eps=full?.seasons.find(x=>x.n==r[2])?.episodes;
+  return {g,s,se,eps,ep:eps?.find(x=>x.n==r[3])};
+}
+const favKey = r => r.slice(0,2).join("/");
+
+/* ============ ЗНАЧКИ ============ */
+const I={
+  chev:'<svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  play:'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',
+  search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  yarn:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M10 20q14-8 28 0M9 28q15-8 30 0"/></svg>',
+  logo:'<svg viewBox="0 0 32 32"><path d="M6 13V5.5l6 4.2a10 10 0 0 1 8 0l6-4.2V13a10 10 0 0 1 0 8 9 9 0 0 1-9 6h-2a9 9 0 0 1-9-6 10 10 0 0 1 0-8z" fill="#fff"/><circle cx="12" cy="17" r="1.6" fill="#A8426A"/><circle cx="20" cy="17" r="1.6" fill="#A8426A"/><path d="M14.5 20.5h3l-1.5 1.7z" fill="#EE98B6"/></svg>'
+};
+
+async function render(){
+  const r=route(), tab=(r[0]==="fav"||r[0]==="hist")?r[0]:null;
+  if(!tab && r.length>=3 && DATA.length && find(r).s){ app.innerHTML='<div class="empty">'+I.yarn+'Загружаю…</div>'; try{await loadStory(r[0],r[1]);}catch(e){app.innerHTML='<div class="empty">'+I.yarn+'Не получилось загрузить. Попробуйте ещё раз.</div>';return;} }
+  const {g,s,se,eps,ep}=tab?{}:find(r);
+  const top = !g;  // главная и вкладки
+  $("hd").hidden = top; $("dock").hidden = !ep; $("tabs").hidden = !!ep;
+  $("fav").hidden = r.length<2; $("aa").hidden = !ep;
+  $("fav").classList.toggle("on", S.fav.includes(favKey(r)));
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on", b.dataset.tab===(tab||"")&&top));
+  let h="";
+  if(tab==="fav") h=favPage();
+  else if(tab==="hist") h=histPage();
+  else if(top) h=home();
+  else if(!s) { $("title").textContent=g.name; $("crumbs").textContent=plural(g.stories.length,"история","истории","историй"); h=storiesView(g); }
+  else if(!se) { $("title").textContent=s.name; $("crumbs").textContent=g.name; h=seasonsView(g,s); }
+  else if(!ep && r.length<4) { $("title").textContent=`Сезон ${se.n}`; $("crumbs").textContent=s.name; h=episodesView(g,s,se,eps); }
+  else if(!ep) h='<div class="empty">'+I.yarn+'Серия не найдена</div>';
+  else { $("title").textContent=epName(ep); $("crumbs").textContent=`${s.name} · сезон ${se.n}`; h=episodeView(g,s,se,ep); }
+  app.innerHTML=h; bind();
+  if(ep){ S.last=r; S.done[r.join("/")]=1; S.hist=[{k:r.join("/"),t:Date.now()},...S.hist.filter(x=>x.k!==r.join("/"))].slice(0,40); save();
+    requestAnimationFrame(()=>scrollTo(0, S.scroll[r.join("/")]||0)); setupNav(g,s,se,eps,ep); }
+  else { scrollTo(0,0); if(!top && r.length>=3){S.last=r;save();} }
+  if(ver('6.1')){ tg.BackButton[r.length&&!tab?"show":"hide"](); }
+}
+
+const plural=(n,a,b,c)=>n+" "+((n%10===1&&n%100!==11)?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c);
+const epName=e=>/^серия/i.test(e.title)?e.title:`Серия ${e.num}. ${e.title}`;
+const row=(t,sub,to,cls="",lead="")=>`<div class="row ${cls}" role="button" tabindex="0" data-go="${to}">${lead}<div class="t">${esc(t)}${sub?`<small>${esc(sub)}</small>`:""}</div>${I.chev}</div>`;
+let ICONS={};
+const gicon=(gid,name,cls="")=>ICONS[gid]?`<img class="ico ${cls}" src="data/icons/${gid}.jpg" alt="" loading="lazy">`:`<span class="${cls?'badge':'big'}">${esc(name[0])}</span>`;
+const initial=(gid,n)=>gicon(gid,n,"sm");
+
+const home=()=>{
+  let h=`<div class="brand"><div class="logo">${I.logo}</div><div><div class="w">kitiloom</div><div class="s">уютные гайды по визуальным новеллам</div></div></div>
+    <label class="search">${I.search}<input id="q" type="search" placeholder="Найти историю" autocomplete="off" aria-label="Поиск истории"></label><div id="res"></div><div id="main-home">`;
+  if(S.last){ const {s,se,ep}=find(S.last); if(ep){ const pct=Math.round(ep.num/Math.max(se.count,ep.num)*100);
+    h+=`<div class="resume" role="button" tabindex="0" data-go="${S.last.join('/')}"><div class="k">Продолжить чтение</div><b>${esc(s.name)}</b><small>Сезон ${se.n} · ${esc(epName(ep))}</small><div class="pg"><i style="width:${pct}%"></i></div><span class="go">${I.play}</span></div>`; } }
+  h+='<div class="label">Игры<small>'+DATA.length+'</small></div><div class="grid">'+DATA.map((g,i)=>`<div class="tile g${i%5}" role="button" tabindex="0" data-go="${g.id}">${gicon(g.id,g.name)}<b>${esc(g.name)}</b><small>${plural(g.stories.length,"история","истории","историй")}</small></div>`).join("")+'</div></div>';
+  return h;
+};
+function favPage(){
+  const favs=S.fav.map(k=>find(k.split("/"))).filter(x=>x.s);
+  return '<div class="pagehead">Избранное</div>'+(favs.length?'<div class="list">'+favs.map(x=>row(x.s.name,x.g.name,`${x.g.id}/${x.s.id}`,"",initial(x.g.id,x.s.name))).join("")+'</div>':'<div class="empty">'+I.yarn+'Здесь будут истории, которые вы отметите сердечком.</div>');
+}
+function histPage(){
+  const items=S.hist.map(h=>({h,...find(h.k.split("/"))})).filter(x=>x.s);
+  return '<div class="pagehead">История</div>'+(items.length?'<div class="list">'+items.map(x=>{ const p=x.h.k.split("/"); const e=STORY[x.g.id+"__"+x.s.id]?.seasons.find(z=>z.n==p[2])?.episodes.find(z=>z.n==p[3]); return row(e?epName(e):("Серия "+p[3]),`Сезон ${p[2]} · ${x.s.name}`,x.h.k,"",initial(x.g.id,x.s.name)); }).join("")+'</div>':'<div class="empty">'+I.yarn+'Пока ничего не прочитано.</div>');
+}
+const storiesView=g=>'<div class="list" style="margin-top:6px">'+g.stories.map(s=>row(s.name,plural(s.seasons.length,"сезон","сезона","сезонов"),`${g.id}/${s.id}`,"",initial(g.id,s.name))).join("")+'</div>';
+const seasonsView=(g,s)=>'<div class="label" style="margin-top:12px">Выберите сезон</div><div class="chips">'+s.seasons.map(x=>`<span class="chip" role="button" tabindex="0" data-go="${g.id}/${s.id}/${x.n}">Сезон ${x.n}<small>${plural(x.count,"серия","серии","серий")}</small></span>`).join("")+'</div>';
+function episodesView(g,s,se,eps){
+  return '<div class="list" style="margin-top:6px">'+eps.map(e=>{
+    const k=[g.id,s.id,se.n,e.n].join("/"), done=S.done[k];
+    return row(epName(e).replace(/^Серия\s*\d+\.?\s*/i,"")||epName(e),"",k,done?"done":"",`<span class="badge">${done?I.check:e.num}</span>`);}).join("")+'</div>';
+}
+const episodeView=(g,s,se,ep)=>'<article>'+ep.html+'</article>';
+function setupNav(g,s,se,eps,ep){
+  const i=eps.indexOf(ep), pv=eps[i-1], nx=eps[i+1];
+  $("prev").disabled=!pv; $("next").disabled=!nx; $("pos").textContent=`${i+1} / ${eps.length}`;
+  $("prev").onclick=()=>pv&&go([g.id,s.id,se.n,pv.n]); $("next").onclick=()=>nx&&go([g.id,s.id,se.n,nx.n]);
+}
+
+function bind(){
+  const open=el=>{ el.onclick=()=>go(el.dataset.go.split("/")); el.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click();} }; };
+  app.querySelectorAll("[data-go]").forEach(open);
+  const q=$("q"); if(q) q.oninput=()=>{
+    const t=q.value.trim().toLowerCase(), out=[];
+    if(t) DATA.forEach(g=>g.stories.forEach(s=>{ if(s.name.toLowerCase().includes(t)||g.name.toLowerCase().includes(t)) out.push(row(s.name,g.name,g.id+"/"+s.id,"",initial(g.id,s.name))); }));
+    $("main-home").hidden=!!t;
+    $("res").innerHTML = t ? (out.length?'<div class="label">Нашлось</div><div class="list">'+out.slice(0,50).join("")+'</div>':'<div class="empty">'+I.yarn+'Ничего не нашлось. Попробуйте другое слово.</div>') : "";
+    $("res").querySelectorAll("[data-go]").forEach(open);
+  };
+}
+
+/* ============ КНОПКИ ============ */
+const back=()=>{ const r=route(); r.pop(); r.length?go(r):(location.hash=""); };
+$("back").onclick=back; if(ver('6.1')) tg.BackButton.onClick(back);
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{ const h=b.dataset.tab?"#/"+b.dataset.tab:""; if(location.hash===h||(!h&&!location.hash)) render(); else location.hash=h; });
+$("fav").onclick=()=>{ const k=favKey(route()); const i=S.fav.indexOf(k); i<0?S.fav.push(k):S.fav.splice(i,1); save(); $("fav").classList.toggle("on",i<0); };
+$("aa").onclick=()=>{ S.fs = S.fs>=22?14:S.fs+2; applyFs(); save(); };
+
+/* прогресс чтения + запоминание позиции прокрутки */
+addEventListener("scroll",()=>{
+  const m=document.documentElement.scrollHeight-innerHeight;
+  $("bar").style.width = m>0 ? (scrollY/m*100)+"%" : "0";
+  const r=route(); if(r.length===4){ S.scroll[r.join("/")]=scrollY; clearTimeout(window._t); window._t=setTimeout(save,400); }
+},{passive:true});
+
+/* старт */
+fetch("data/icons.json").then(r=>r.json()).catch(()=>({})).then(ic=>{ICONS=ic; return fetch("data/index.json")}).then(r=>r.json()).then(async d=>{
+  DATA=d;
+  if(!location.hash && S.last){ try{ await loadStory(S.last[0],S.last[1]); if(find(S.last).ep) location.hash="/"+S.last.join("/"); }catch(e){} }
+  render();
+}).catch(()=>{ app.innerHTML='<div class="empty">'+I.yarn+'Нет данных. Запустите: node crawl.mjs</div>'; });
+</script>
+</body>
+</html>
